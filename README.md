@@ -32,4 +32,4 @@ To analyse team preference, I compare my initial probability of a team winning w
 ## Sources
 - LaLiga results and archived Bet365 odds. [Football-Data.co.uk](https://www.football-data.co.uk/spainm.php)
 - Champions League fixtures and results. [UEFA](https://www.uefa.com/uefachampionsleague/)
-- Data Mining course materials, Universitat Pompeu Fabra. Course reference for squared-error measures and the RMSE formula.
+- Data Mining course materials, Universitat Pompeu Fabra. 
