@@ -1,13 +1,13 @@
-## Pet-Project-Data-Mining
+# Pet-Project-Data-Mining
 Data Mining personal project on football predictions, team preference, and betting odds.
 
 This Data Mining pet project explores whether my preferences as a Real Madrid fan show up in my football predictions and whether seeing bookmaker odds changes my forecasts. It covers matches involving Real Madrid, FC Barcelona, Espanyol, or Atlético de Madrid. The choice for this teams is due tot he fact that there is a clear affiliation between Real Madrid and Espanyol and on the other side FC Barcelona with Atlético de Madrid. 
 
-# Research questions
+## Research questions
 1. Do I assign more probability to teams I support, or less to teams I tend to root against, than the odds imply?
 2. Do my forecasts become more accurate after I see the odds?
 
-# Dataset
+## Dataset
 The dataset contains a total of 41 completed matches from 9 October to 4 December 2026. Which consists of 28 LaLiga matches, 12 Champions League matches, and one Spanish Cup match. Each fixture appears once, including matches between two of the four clubs always.
 
 Column information: 
@@ -17,10 +17,10 @@ Column information:
   - odds_home_win, odds_draw, odds_away_win: decimal Bet365 odds for the three outcomes.
   - result_90min: the outcome after regulation time, including stoppage time. 1 means home win, X means draw, and 2 means away win.
 
-# Collection of the predictions mechanism
+## Collection of the predictions mechanism
 For my own decisions before knowing the odds, I gave a set of probabilities for each match given my football knowledge of the teams combined with the analysis of the teams’ prior standings (5 last matches + their league classification spot) and recent teams’ physic form (recent injuries to key players, absences, or unfavorable lineups). I then gave a second set after looking at the odds (provided by BET365). The odds were the only new information I used when deciding whether to revise my initial probabilities in the after columns. 
 
-# Reproduce the comparison
+## Reproduce the comparison
 First, I divided my forecast percentages by 100. To convert the bookmaker’s decimal odds into probabilities, I took the reciprocal of each of the three odds and divided it by the sum of those reciprocals. This made the implied probabilities add up to 1, so I could compare them with my BEFORE and AFTER predictions using the Brier score.
 
 Then use all 41 matches for scoring BEFORE, AFTER, and the market benchmark. For each match, subtract 1 from the probability assigned to the outcome that happened and subtract 0 from the other two. So if we have a match: X vs Y, I predicted (80, 20, 20) and X won so (1, 0, 0), the residual is nothing more than (80 - 1, 10 - 0, 10 - 0) = (-0.20, 0.10, 0.10) so subtracting 1 tells me how far my prediction for the winning outcome was from 100%. Then square and sum the three differences to get that match’s Brier score. Average the scores across matches. So, lower scores mean the probabilities were closer to the outcomes.
