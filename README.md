@@ -1,7 +1,7 @@
 # Pet-Project-Data-Mining
 Data Mining personal project on football predictions, team preference, and betting odds.
 
-This Data Mining pet project explores whether my preferences as a Real Madrid fan show up in my football predictions and whether seeing bookmaker odds changes my forecasts. It covers matches involving Real Madrid, FC Barcelona, Espanyol, or Atlético de Madrid. The choice for this teams is due tot he fact that there is a clear affiliation between Real Madrid and Espanyol and on the other side FC Barcelona with Atlético de Madrid. 
+This Data Mining pet project explores whether my preferences as a Real Madrid fan show up in my football predictions and whether seeing bookmaker odds changes my forecasts. It covers matches involving Real Madrid, FC Barcelona, Espanyol, or Atlético de Madrid. I chose these teams because I tend to root for Real Madrid and Espanyol and against Barcelona and Atlético. This gives me a way to explore whether those preferences affect the probabilities I assign.
 
 ## Research questions
 1. Do I assign more probability to teams I support, or less to teams I tend to root against, than the odds imply?
@@ -23,7 +23,7 @@ For my own decisions before knowing the odds, I gave a set of probabilities for 
 ## Reproduce the comparison
 First, I divided my forecast percentages by 100. To convert the bookmaker’s decimal odds into probabilities, I took the reciprocal of each of the three odds and divided it by the sum of those reciprocals. This made the implied probabilities add up to 1, so I could compare them with my BEFORE and AFTER predictions using the Brier score.
 
-Then use all 41 matches for scoring BEFORE, AFTER, and the market benchmark. For each match, subtract 1 from the probability assigned to the outcome that happened and subtract 0 from the other two. So if we have a match: X vs Y, I predicted (80, 20, 20) and X won so (1, 0, 0), the residual is nothing more than (80 - 1, 10 - 0, 10 - 0) = (-0.20, 0.10, 0.10) so subtracting 1 tells me how far my prediction for the winning outcome was from 100%. Then square and sum the three differences to get that match’s Brier score. Average the scores across matches. So, lower scores mean the probabilities were closer to the outcomes.
+Then use all 41 matches for scoring BEFORE, AFTER, and the market benchmark. For each match, subtract 1 from the probability assigned to the outcome that happened and subtract 0 from the other two. So if we have a match: X vs Y, I predicted (80, 10, 10) and X won so (1, 0, 0), the residual is nothing more than (80 - 1, 10 - 0, 10 - 0) = (-0.20, 0.10, 0.10) so subtracting 1 tells me how far my prediction for the winning outcome was from 100%. Then square and sum the three differences to get that match’s Brier score. Average the scores across matches. So, lower scores mean the probabilities were closer to the outcomes.
 
 Compute RMSE across the three outcome probabilities as the square root of the mean Brier score divided by 3. Compare BEFORE and AFTER on the same fixtures.
 
