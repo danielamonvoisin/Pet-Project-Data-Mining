@@ -30,8 +30,8 @@ Compute RMSE across the three outcome probabilities as the square root of the me
 To analyse team preference, I compare my initial probability of a team winning with the implied market probability for that team. That difference shows how my estimate differs from the market. Also differences in team strength, venue, or other information may also explain it.
 
 ## How to run the code
-python3 -m pip install -r requirements.txt
-python3 analysis.py
+python -m pip install -r requirements.txt
+python code_for_plots.py
 
 ## Sources
 - LaLiga results and archived Bet365 odds. [Football-Data.co.uk](https://www.football-data.co.uk/spainm.php)
