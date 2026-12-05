@@ -9,7 +9,7 @@ This Data Mining pet project explores if my preferences as Real Madrid being my 
 2. Do my forecasts become more accurate after I see the odds?
 
 ## Dataset
-The dataset contains a total of 41 completed matches from 9 October to 4 December 2026. Which consists of 28 LaLiga matches, 12 Champions League matches, and one Spanish Cup match. Each fixture appears once, including matches between two of the four clubs always.
+[41_Match_Predictions.csv](41_Match_Predictions.csv) contains 41 completed matches from 9 October to 4 December 2026. It includes 28 LaLiga matches, 12 Champions League matches, and one Spanish Cup match. Each match appears once, including matches between two of the four clubs.
 
 Column information: 
   - match_id, match_date, competition, home_team, away_team: tells fixture information.
@@ -30,20 +30,6 @@ Compute RMSE across the three outcome probabilities as the square root of the me
 
 To analyse team preference, I compare my initial probability of a team winning with the implied market probability for that team. That difference shows how my estimate differs from the market. Also differences in team strength, location, or other information may also explain it.
 
-## Code (applying techniques from the Data Mining course)
-Each row represents one of 41 matches and contains my BEFORE and AFTER probabilities, the Bet365 odds, and the actual result. Before analysing the data, the code checks that the match IDs are unique, that the results are labelled 1, X, or 2, and that each set of three forecast probabilities adds up to 100%. This follows the same approach we used in PS01 and PS02, where we checked for missing or inconsistent values before analysing the data.
-
-To score each forecast, I represented the outcome that happened as 1 and the other two as 0. I used NumPy to square the difference between each predicted probability and its corresponding outcome value. Adding those three squared differences gave the Brier score for that match. I also reported RMSE, which connects to PS09 (Forecasting) which in this project, I applied the same squared-error idea to probabilities. Since there are three possible outcomes per match, I divided the mean Brier score by three and took the square root to calculate RMSE.
-
-Figure 1. Do my predictions reflect my team preferences?
-For each match involving Real Madrid, Espanyol, Barcelona, or Atlético, I calculated the difference between my BEFORE probability of that club winning and the probability implied by the market odds. I then used groupby() and agg() to calculate the count, median, and mean by club. This is the same pandas pattern I used in PS06 (Interactions-based recommendation).
-
-I used a horizontal Seaborn boxplot, following PS02 (Data cleaning), where we compared Airbnb prices across neighbourhoods. Here, each box summarizes a club’s probability gaps. I also plotted the individual observations and marked each club’s mean with a diamond. The zero line indicates agreement with the market. Points on the right mean I gave the club a higher chance of winning than the odds implied.
-
-My average gap was positive for Madrid and Espanyol and negative for Barcelona. Atlético had the largest positive gap, even though I tend to root against them. So the pattern only partly matched my preferences. My judgement of team strength, recent form, or home advantage could also explain some of the gaps.
-
-Figure 2. Did my forecasts improve after I saw the odds?
-I used sns.scatterplot(), following PS07 (Outlier analysis), where we used scatter plots to inspect individual observations. Each point represents one match, with its BEFORE Brier score on the horizontal axis and its AFTER Brier score on the vertical axis. I also calculated the mean Brier score and RMSE for my BEFORE forecasts, my AFTER forecasts, and the market benchmark using the same 41 matches.
 
 ## How to run the code
 python3 -m venv .venv
