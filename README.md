@@ -28,10 +28,15 @@ To analyse team preference, I compare my initial probability of a team winning w
 
 
 ## How to run the code
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python code_for_plots.py
+```
+python3 -m venv venv
+```
+source venv/bin/activate
+```
+pip install -r requirements.txt
+```
+python3 code_for_plots.py
+```
 
 ## Sources
 - LaLiga results and archived Bet365 odds. [Football-Data.co.uk](https://www.football-data.co.uk/spainm.php)
