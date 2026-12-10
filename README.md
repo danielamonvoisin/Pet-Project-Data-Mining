@@ -22,10 +22,6 @@ Column information:
 For my own decisions before knowing the odds, I gave a set of probabilities for each match given my football knowledge of the teams combined with the analysis of the teams’ prior standings (5 last matches + their league classification spot) and recent teams’ physic form (recent injuries to key players, absences, or unfavorable lineups). I then gave a second set after looking at the odds (provided by BET365). The odds were the only new information I used when deciding whether to revise my initial probabilities in the after columns. 
 
 ## Reproduce the comparison
-First, I divided my forecast percentages by 100. To convert the bookmaker’s decimal odds into probabilities, I took the reciprocal of each of the three odds and divided it by the sum of those reciprocals. This made the estimated probabilities add up to 1, so I could compare them with my BEFORE and AFTER predictions using the Brier score.
-
-Then use all 41 matches for scoring BEFORE, AFTER, and the market benchmark. For each match, subtract 1 from the probability assigned to the outcome that happened and subtract 0 from the other two. So if we have a match: X vs Y, I predicted (80%, 10%, 10%) and X won so (1, 0, 0), the residual is nothing more than (0.80 - 1, 0.10 - 0, 10.0 - 0) = (-0.20, 0.10, 0.10) so subtracting 1 tells me how far my prediction for the winning outcome was from 100%. Then square and sum the three differences to get that match’s Brier score. Average the scores across matches. So, lower scores mean the probabilities were closer to the outcomes.
-
 Compute RMSE across the three outcome probabilities as the square root of the mean Brier score divided by 3. Compare BEFORE and AFTER on the same fixtures.
 
 To analyse team preference, I compare my initial probability of a team winning with the implied market probability for that team. That difference shows how my estimate differs from the market. Also differences in team strength, location, or other information may also explain it.
